@@ -6,14 +6,33 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 import java.util.List;
 
 public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.ViewHolder> {
 
-    private List<site> sites;
+    private List<site> tousLesSites;
+    private List<site> sitesAffiches;
 
     public SiteAdapter(List<site> sites) {
-        this.sites = sites;
+        this.tousLesSites = sites;
+        this.sitesAffiches = new ArrayList<>(sites);
+    }
+
+    public void filtrer(String texte, String gouvernorat, String categorie) {
+        sitesAffiches.clear();
+        for (site s : tousLesSites) {
+            boolean okTexte = texte.isEmpty()
+                    || s.getNom().toLowerCase().contains(texte.toLowerCase());
+            boolean okGouv = gouvernorat.equals("Tous")
+                    || s.getGouvernorat().equals(gouvernorat);
+            boolean okCat = categorie.equals("Toutes")
+                    || s.getCategorie().equals(categorie);
+            if (okTexte && okGouv && okCat) {
+                sitesAffiches.add(s);
+            }
+        }
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -26,14 +45,14 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.ViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        site s = sites.get(position);
+        site s = sitesAffiches.get(position);
         holder.tvNom.setText(s.getNom());
         holder.tvInfo.setText(s.getGouvernorat() + " • " + s.getCategorie());
     }
 
     @Override
     public int getItemCount() {
-        return sites.size();
+        return sitesAffiches.size();
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
