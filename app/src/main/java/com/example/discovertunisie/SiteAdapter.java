@@ -48,6 +48,16 @@ public class SiteAdapter extends RecyclerView.Adapter<SiteAdapter.ViewHolder> {
         site s = sitesAffiches.get(position);
         holder.tvNom.setText(s.getNom());
         holder.tvInfo.setText(s.getGouvernorat() + " • " + s.getCategorie());
+
+        holder.itemView.setOnClickListener(v -> {
+            android.content.Intent intent =
+                    new android.content.Intent(v.getContext(), DetailActivity.class);
+            intent.putExtra("nom", s.getNom());
+            intent.putExtra("description", s.getDescription());
+            intent.putExtra("gouvernorat", s.getGouvernorat());
+            intent.putExtra("categorie", s.getCategorie());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
