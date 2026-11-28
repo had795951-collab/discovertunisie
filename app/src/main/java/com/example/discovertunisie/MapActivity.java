@@ -17,11 +17,11 @@ public class MapActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         Configuration.getInstance().load(getApplicationContext(),
                 getSharedPreferences("osmdroid", MODE_PRIVATE));
-        Configuration.getInstance().setUserAgentValue(getPackageName());
+        Configuration.getInstance().setUserAgentValue("DiscoverTunisie-ISAEG-StudentProject/1.0");
         setContentView(R.layout.activity_map);
 
         map = findViewById(R.id.map);
-        map.setTileSource(TileSourceFactory.MAPNIK);
+        map.setTileSource(TileSourceFactory.OpenTopo);
         map.setMultiTouchControls(true);
         map.getController().setZoom(6.5);
         map.getController().setCenter(new GeoPoint(34.0, 9.5));
