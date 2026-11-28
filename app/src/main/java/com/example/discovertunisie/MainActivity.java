@@ -74,6 +74,8 @@ public class MainActivity extends AppCompatActivity {
         };
         spinnerGouvernorat.setOnItemSelectedListener(listener);
         spinnerCategorie.setOnItemSelectedListener(listener);
+        findViewById(R.id.btnFavoris).setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, FavorisActivity.class)));
     }
 
     private void appliquerFiltre() {
