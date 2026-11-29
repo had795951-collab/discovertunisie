@@ -41,4 +41,5 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
     implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
 }

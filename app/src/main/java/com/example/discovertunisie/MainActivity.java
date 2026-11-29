@@ -42,7 +42,8 @@ public class MainActivity extends AppCompatActivity {
         spinnerGouvernorat = findViewById(R.id.spinnerGouvernorat);
         spinnerCategorie = findViewById(R.id.spinnerCategorie);
 
-        // Remplir les listes déroulantes à partir des sites
+        findViewById(R.id.btnCarte).setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, MapActivity.class)));
         List<String> gouvernorats = new ArrayList<>();
         gouvernorats.add("Tous");
         List<String> categories = new ArrayList<>();
@@ -56,7 +57,7 @@ public class MainActivity extends AppCompatActivity {
         spinnerCategorie.setAdapter(new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_dropdown_item, categories));
 
-        // Déclencher le filtre à chaque changement
+
         etRecherche.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) { appliquerFiltre(); }
@@ -73,6 +74,8 @@ public class MainActivity extends AppCompatActivity {
         };
         spinnerGouvernorat.setOnItemSelectedListener(listener);
         spinnerCategorie.setOnItemSelectedListener(listener);
+        findViewById(R.id.btnFavoris).setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, FavorisActivity.class)));
     }
 
     private void appliquerFiltre() {

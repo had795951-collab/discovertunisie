@@ -4,7 +4,16 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="8dp">
-
+    <Button
+        android:id="@+id/btnCarte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Voir la carte" />
+    <Button
+        android:id="@+id/btnFavoris"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mes favoris" />
     <EditText
         android:id="@+id/etRecherche"
         android:layout_width="match_parent"
