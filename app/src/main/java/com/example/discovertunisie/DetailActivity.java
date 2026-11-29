@@ -1,5 +1,6 @@
 package com.example.discovertunisie;
-
+import android.content.Intent;
+import java.util.ArrayList;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
@@ -30,6 +31,13 @@ public class DetailActivity extends AppCompatActivity {
         btnFavori = findViewById(R.id.btnFavori);
         majBouton();
         btnFavori.setOnClickListener(v -> basculerFavori());
+        findViewById(R.id.btnVoirCarte).setOnClickListener(v -> {
+            ArrayList<String> liste = new ArrayList<>();
+            liste.add(getIntent().getStringExtra("nom"));
+            Intent intent = new Intent(this, MapActivity.class);
+            intent.putStringArrayListExtra("sites_parcours", liste);
+            startActivity(intent);
+        });
     }
 
     private Set<String> lireFavoris() {

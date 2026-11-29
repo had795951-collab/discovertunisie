@@ -31,4 +31,9 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="Ajouter aux favoris" />
+    <Button
+        android:id="@+id/btnVoirCarte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Voir sur la carte" />
 </LinearLayout>
