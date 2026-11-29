@@ -23,6 +23,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Créer le parcours" />
+    <Button
+        android:id="@+id/btnCarteParcours"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Voir le parcours sur la carte" />
 
     <TextView
         android:id="@+id/tvResultat"

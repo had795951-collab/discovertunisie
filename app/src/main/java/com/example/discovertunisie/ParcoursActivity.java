@@ -1,5 +1,5 @@
 package com.example.discovertunisie;
-
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
@@ -7,7 +7,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 import java.util.List;
-
+import android.content.Intent;
 public class ParcoursActivity extends AppCompatActivity {
 
     @Override
@@ -45,5 +45,21 @@ public class ParcoursActivity extends AppCompatActivity {
             }
             tvResultat.setText(sb.toString());
         });
+        findViewById(R.id.btnCarteParcours).setOnClickListener(v -> {
+            ArrayList<String> choisis = new ArrayList<>();
+            for (int i = 0; i < sites.size(); i++) {
+                if (liste.isItemChecked(i)) {
+                    choisis.add(sites.get(i).getNom());
+                }
+            }
+            if (choisis.isEmpty()) {
+                tvResultat.setText("Choisissez au moins un site");
+                return;
+            }
+            Intent intent = new Intent(this, MapActivity.class);
+            intent.putStringArrayListExtra("sites_parcours", choisis);
+            startActivity(intent);
+        });
     }
+
 }
