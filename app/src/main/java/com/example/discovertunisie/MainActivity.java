@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
+import android.content.Intent;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -44,6 +45,8 @@ public class MainActivity extends AppCompatActivity {
 
         findViewById(R.id.btnCarte).setOnClickListener(v ->
                 startActivity(new android.content.Intent(this, MapActivity.class)));
+        findViewById(R.id.btnParcours).setOnClickListener(v ->
+                startActivity(new Intent(this, ParcoursActivity.class)));
         List<String> gouvernorats = new ArrayList<>();
         gouvernorats.add("Tous");
         List<String> categories = new ArrayList<>();
